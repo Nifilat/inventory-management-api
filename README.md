@@ -36,6 +36,15 @@ createdb inventory
 cp .env.example .env
 ```
 
+`.env.example` is a hidden file (its name starts with a dot): use `ls -a` to see it. It contains:
+
+```
+DATABASE_DSN=host=localhost user=postgres password=postgres dbname=inventory port=5432 sslmode=disable
+PORT=8080
+```
+
+If you don't have the file, create `.env` with those two lines, or skip it: the server has a built-in default (see below).
+
 3. Edit `.env` and set `DATABASE_DSN` for your machine. The connection string has this form:
 
 ```
