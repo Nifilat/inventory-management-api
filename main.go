@@ -70,12 +70,17 @@ type ErrorResponse struct {
 
 var db *gorm.DB
 
+// defaultDSN is the local development connection string used when DATABASE_DSN is empty.
+const defaultDSN = "host=localhost user=postgres password=postgres dbname=inventory port=5432 sslmode=disable"
+
 // initDatabase connects to PostgreSQL, migrates the schema and seeds initial data.
-// The connection string (dsn) comes from DATABASE_DSN in .env.
+// The connection string (dsn) comes from DATABASE_DSN (e.g. in .env); when it is
+// not set, defaultDSN for a local PostgreSQL database is used.
 func initDatabase() {
 	dsn := os.Getenv("DATABASE_DSN")
 	if dsn == "" {
-		log.Fatal("DATABASE_DSN is not set. Copy .env.example to .env and fill it in.")
+		dsn = defaultDSN
+		log.Println("DATABASE_DSN is not set, using the default local connection string")
 	}
 
 	var err error

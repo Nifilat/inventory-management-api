@@ -44,6 +44,14 @@ DATABASE_DSN=host=localhost user=<your-user> password=<your-password> dbname=inv
 
 (With a default Homebrew install your user is your macOS username and no password is needed.)
 
+If `DATABASE_DSN` is not set, the server falls back to a built-in local default:
+
+```
+host=localhost user=postgres password=postgres dbname=inventory port=5432 sslmode=disable
+```
+
+and logs that it is using it. Set `DATABASE_DSN` in `.env` (or the environment) to override it.
+
 On startup the server connects with this string, creates the `items` table with GORM `AutoMigrate`, and seeds 20 items if the table is empty. Check the data:
 
 ```bash
